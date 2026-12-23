@@ -1,0 +1,86 @@
+# ============================================================
+# Python & Virtual Environments
+# ============================================================
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ============================================================
+# Node / Frontend
+# ============================================================
+frontend/node_modules/
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# ============================================================
+# Environment & Secrets
+# ============================================================
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# ============================================================
+# ML Model Weights (exceed GitHub 100 MB limit — downloaded locally)
+# ============================================================
+*.onnx
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.engine
+data/models/
+
+# ============================================================
+# Biometric Data, Attendance Logs & Private Media (PII)
+# ============================================================
+data/enrollments/
+data/attendance_sessions.json
+data/attendance_log.csv
+data/seat_layout.json
+data/review_queue/
+data/test_clips/
+data/eval_set/
+data/test_frame.jpg
+*.jpg
+*.jpeg
+*.png
+*.mp4
+*.avi
+*.mkv
+!docs/**/*.png
+!docs/**/*.jpg
+
+# ============================================================
+# Local AI Agent & Tooling Caches (~97 MB duplicate binaries)
+# ============================================================
+.agent/
+.agents/
+.claude/
+.codex/
+.cursor/
+.gemini/
+.impeccable/
+
+# ============================================================
+# IDE, OS & Logs
+# ============================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*.log
+npm-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini

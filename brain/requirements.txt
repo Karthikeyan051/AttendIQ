@@ -1,0 +1,40 @@
+# ============================================================
+# AttendIQ — Brain Service Dependencies (pinned from .venv)
+# Python 3.12 | CUDA 12/13 (NVIDIA RTX GPU)
+# ============================================================
+
+# --- Core scientific stack ---
+numpy==2.5.4
+opencv-python==4.11.0.86
+
+# --- ONNX Runtime with CUDA (primary inference path) ---
+onnxruntime-gpu==1.19.2
+
+# --- InsightFace: face detection (SCRFD) + recognition (ArcFace) ---
+insightface==2.1
+
+# --- Ultralytics YOLO: person detection + head count ---
+# License: AGPL-3.0 — internal / academic use only
+ultralytics==8.4.202
+
+# --- BoxMOT: ByteTrack + BoT-SORT trackers with ReID ---
+boxmot==26.0.0
+
+# --- PostgreSQL + pgvector persistence (optional; JSON fallback built-in) ---
+sqlalchemy==2.1.8
+psycopg2-binary==2.9.13
+pgvector==0.5.1
+
+# --- Config and utilities ---
+pyyaml==6.0.3
+rich==15.0.0
+tqdm==4.70.1
+
+# --- Evaluation & analytics ---
+scikit-learn==1.9.1
+matplotlib==3.11.2
+pandas==2.3.3
+
+# --- Enrollment CLI ---
+Pillow==13.0.0
+click==8.5.0

@@ -1,0 +1,346 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" role="img" aria-label="AttendIQ — Cinema Title Poster">
+  <defs>
+    <!-- Matte 35mm Obsidian Stock -->
+    <linearGradient id="stockBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0c0e"/>
+      <stop offset="60%" stop-color="#0f1115"/>
+      <stop offset="100%" stop-color="#090a0c"/>
+    </linearGradient>
+
+    <!-- Subtle Editorial Light Falloff (One warm tungsten spotlight behind aperture) -->
+    <radialGradient id="apertureSpot" cx="27%" cy="48%" r="36%">
+      <stop offset="0%" stop-color="#00b4d8" stop-opacity="0.16"/>
+      <stop offset="48%" stop-color="#10b981" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0b0c0e" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Crisp Scanning Shutter Beam -->
+    <linearGradient id="scanBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00b4d8" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#38bdf8" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#f2ede4" stop-opacity="1"/>
+      <stop offset="75%" stop-color="#10b981" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Inline Pure-SVG 35mm Film Grain -->
+    <filter id="filmGrain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+      <feComponentTransfer in="grayNoise">
+        <feFuncA type="linear" slope="0.09"/>
+      </feComponentTransfer>
+    </filter>
+
+    <!-- Clip Regions for Theatrical Masked Title Reveals & Iris -->
+    <clipPath id="frameClip">
+      <rect x="0" y="0" width="1200" height="540" rx="8"/>
+    </clipPath>
+    <clipPath id="irisClip">
+      <circle cx="322" cy="264" r="146"/>
+    </clipPath>
+    <clipPath id="titleLine1Clip">
+      <rect x="576" y="106" width="590" height="118"/>
+    </clipPath>
+    <clipPath id="titleLine2Clip">
+      <rect x="576" y="218" width="590" height="60"/>
+    </clipPath>
+    <clipPath id="eyebrowClip">
+      <rect x="44" y="22" width="1112" height="32"/>
+    </clipPath>
+
+    <style>
+      .display { font-family: 'Helvetica Neue', 'Arial Black', 'Segoe UI', system-ui, sans-serif; font-weight: 900; letter-spacing: -0.04em; }
+      .ed { font-family: Georgia, 'Times New Roman', 'Palatino Linotype', serif; font-style: italic; }
+      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+      /* Cinema Shutter Curve [0.76, 0, 0.24, 1] and Expo-Out [0.16, 1, 0.3, 1] */
+      .act1-iris {
+        transform-origin: 322px 264px;
+        animation: kenBurns 14s ease-in-out infinite alternate;
+      }
+      @keyframes kenBurns {
+        0% { transform: scale(1); }
+        100% { transform: scale(1.035); }
+      }
+
+      .draw-ring-a {
+        stroke-dasharray: 980;
+        stroke-dashoffset: 0;
+        animation: drawStroke 1.5s cubic-bezier(0.76, 0, 0.24, 1) 0.1s both;
+      }
+      .draw-ring-b {
+        stroke-dasharray: 760;
+        stroke-dashoffset: 0;
+        animation: drawStroke 1.3s cubic-bezier(0.76, 0, 0.24, 1) 0.25s both;
+      }
+      .draw-brackets {
+        stroke-dasharray: 220;
+        stroke-dashoffset: 0;
+        animation: drawStroke 1.1s cubic-bezier(0.76, 0, 0.24, 1) 0.45s both;
+      }
+      @keyframes drawStroke {
+        from { stroke-dashoffset: 980; }
+        to { stroke-dashoffset: 0; }
+      }
+
+      .rot-cw {
+        transform-origin: 322px 264px;
+        animation: spinCW 58s linear infinite;
+      }
+      .rot-ccw {
+        transform-origin: 322px 264px;
+        animation: spinCCW 42s linear infinite;
+      }
+      @keyframes spinCW { to { transform: rotate(360deg); } }
+      @keyframes spinCCW { to { transform: rotate(-360deg); } }
+
+      .scan-line {
+        animation: sweepY 4.8s cubic-bezier(0.76, 0, 0.24, 1) infinite;
+      }
+      @keyframes sweepY {
+        0% { transform: translateY(-150px); opacity: 0; }
+        12% { opacity: 0.92; }
+        50% { transform: translateY(150px); opacity: 0.92; }
+        62% { opacity: 0; }
+        100% { transform: translateY(150px); opacity: 0; }
+      }
+
+      .wipe-up-1 {
+        animation: wipeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
+      }
+      .wipe-up-2 {
+        animation: wipeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both;
+      }
+      .wipe-fade {
+        animation: wipeFade 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.78s both;
+      }
+      .wipe-billing {
+        animation: wipeFade 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.98s both;
+      }
+      @keyframes wipeUp {
+        from { transform: translateY(115%); opacity: 0.1; }
+        to { transform: translateY(0%); opacity: 1; }
+      }
+      @keyframes wipeFade {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .rec-dot {
+        animation: recBlink 2.4s steps(2, start) infinite;
+      }
+      @keyframes recBlink {
+        0%, 60% { opacity: 1; }
+        61%, 100% { opacity: 0.25; }
+      }
+
+      .rule-draw {
+        transform-origin: left center;
+        animation: scaleXIn 1.1s cubic-bezier(0.76, 0, 0.24, 1) 0.2s both;
+      }
+      @keyframes scaleXIn {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+      }
+
+      .seat-pulse {
+        animation: seatGlow 3.6s ease-in-out infinite;
+      }
+      @keyframes seatGlow {
+        0%, 100% { opacity: 0.95; }
+        50% { opacity: 0.38; }
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#frameClip)">
+    <!-- Background Stock + Single Optical Spotlight -->
+    <rect width="1200" height="540" fill="url(#stockBg)"/>
+    <rect width="1200" height="540" fill="url(#apertureSpot)"/>
+
+    <!-- Subtle Swiss Editorial Margin Grid -->
+    <g stroke="#262b33" stroke-opacity="0.55" stroke-width="1">
+      <line x1="44" y1="62" x2="1156" y2="62" class="rule-draw"/>
+      <line x1="44" y1="466" x2="1156" y2="466" class="rule-draw"/>
+      <line x1="552" y1="62" x2="552" y2="466" stroke-opacity="0.38"/>
+    </g>
+
+    <!-- Film-Gate Top & Bottom Accent Sliver -->
+    <rect x="44" y="61" width="128" height="3" fill="#e0402b" class="rule-draw"/>
+    <rect x="552" y="61" width="96" height="3" fill="#00b4d8" class="rule-draw"/>
+
+    <!-- ACT 0: Top Eyebrow Strip (Criterion-style Release Header) -->
+    <g clip-path="url(#eyebrowClip)" class="mono" font-size="10.5" letter-spacing="2.4">
+      <g class="wipe-fade">
+        <circle cx="52" cy="40" r="3.5" fill="#e0402b" class="rec-dot"/>
+        <text x="64" y="44" fill="#d6d0c4">AN EDGE-NATIVE PRODUCTION</text>
+        <text x="322" y="44" fill="#6b7280">·</text>
+        <text x="336" y="44" fill="#9ca3af">KARTHIKEYAN051</text>
+
+        <text x="1156" y="44" text-anchor="end" fill="#9ca3af">REEL 01  ·  30 FPS  ·  CUDA  ·  2026</text>
+      </g>
+    </g>
+
+    <!-- ACT I & II: Iconic Focal Artwork — Saul Bass Optical Biometric Aperture -->
+    <g class="act1-iris">
+      <!-- Registration Crosshair Ticks Outside Aperture -->
+      <g stroke="#4b5563" stroke-width="1">
+        <line x1="322" y1="88" x2="322" y2="106"/>
+        <line x1="322" y1="422" x2="322" y2="440"/>
+        <line x1="146" y1="264" x2="164" y2="264"/>
+        <line x1="480" y1="264" x2="498" y2="264"/>
+      </g>
+
+      <!-- Outer Precision Calibration Ring (CW slow rotation) -->
+      <g class="rot-cw">
+        <circle cx="322" cy="264" r="168" fill="none" stroke="#2f3742" stroke-width="1" stroke-dasharray="3 11"/>
+        <circle cx="322" cy="96" r="3" fill="#e0402b"/>
+        <circle cx="490" cy="264" r="2.5" fill="#00b4d8"/>
+        <circle cx="322" cy="432" r="2.5" fill="#10b981"/>
+        <circle cx="154" cy="264" r="2.5" fill="#f59e0b"/>
+      </g>
+
+      <!-- Primary Aperture Circle (Drawn Stroke) -->
+      <circle cx="322" cy="264" r="146" fill="#07080a" stroke="#f2ede4" stroke-width="2" stroke-opacity="0.92" class="draw-ring-a"/>
+
+      <!-- Inside the Optical Lens (Clipped) -->
+      <g clip-path="url(#irisClip)">
+        <!-- Subtle Radial Shutter Blades (6 geometric blades, Saul Bass minimalism) -->
+        <g stroke="#2a313c" stroke-width="1" fill="#12161d" fill-opacity="0.72">
+          <polygon points="322,118 448,191 372,226"/>
+          <polygon points="448,191 448,337 376,294"/>
+          <polygon points="448,337 322,410 322,330"/>
+          <polygon points="322,410 196,337 268,294"/>
+          <polygon points="196,337 196,191 272,226"/>
+          <polygon points="196,191 322,118 322,196"/>
+        </g>
+
+        <!-- Faculty Dais Bar (Top of Classroom Space — Tactical Cyan) -->
+        <rect x="266" y="182" width="112" height="10" rx="2" fill="#00b4d8" fill-opacity="0.88"/>
+        <line x1="252" y1="202" x2="392" y2="202" stroke="#2f3742" stroke-width="1"/>
+        <text x="322" y="174" text-anchor="middle" class="mono" font-size="8" fill="#7dd3fc" letter-spacing="1.6">FACULTY DAIS</text>
+
+        <!-- Student 4x4 Classroom Matrix (Anchored below the Dais) -->
+        <g transform="translate(262, 222)">
+          <!-- Row 1 -->
+          <rect x="0"  y="0"  width="22" height="14" rx="2" fill="#10b981"/>
+          <rect x="32" y="0"  width="22" height="14" rx="2" fill="#10b981" class="seat-pulse"/>
+          <rect x="64" y="0"  width="22" height="14" rx="2" fill="#0284c7"/>
+          <rect x="96" y="0"  width="22" height="14" rx="2" fill="#10b981"/>
+          <!-- Row 2 -->
+          <rect x="0"  y="24" width="22" height="14" rx="2" fill="#f59e0b"/>
+          <rect x="32" y="24" width="22" height="14" rx="2" fill="#10b981"/>
+          <rect x="64" y="24" width="22" height="14" rx="2" fill="#1f2937" stroke="#374151" stroke-width="1"/>
+          <rect x="96" y="24" width="22" height="14" rx="2" fill="#10b981" class="seat-pulse"/>
+          <!-- Row 3 -->
+          <rect x="0"  y="48" width="22" height="14" rx="2" fill="#0284c7"/>
+          <rect x="32" y="48" width="22" height="14" rx="2" fill="#1f2937" stroke="#374151" stroke-width="1"/>
+          <rect x="64" y="48" width="22" height="14" rx="2" fill="#10b981"/>
+          <rect x="96" y="48" width="22" height="14" rx="2" fill="#e0402b"/>
+          <!-- Row 4 -->
+          <rect x="0"  y="72" width="22" height="14" rx="2" fill="#10b981"/>
+          <rect x="32" y="72" width="22" height="14" rx="2" fill="#10b981"/>
+          <rect x="64" y="72" width="22" height="14" rx="2" fill="#1f2937" stroke="#374151" stroke-width="1"/>
+          <rect x="96" y="72" width="22" height="14" rx="2" fill="#f59e0b" class="seat-pulse"/>
+        </g>
+
+        <!-- Vertical Laser Scan Sweep -->
+        <g class="scan-line">
+          <rect x="170" y="262" width="304" height="2" fill="url(#scanBeam)"/>
+          <rect x="170" y="244" width="304" height="18" fill="#00b4d8" fill-opacity="0.08"/>
+        </g>
+      </g>
+
+      <!-- Inner Biometric Reticle Ring (CCW slow rotation) -->
+      <circle cx="322" cy="264" r="118" fill="none" stroke="#f2ede4" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="38 14 8 14" class="rot-ccw draw-ring-b"/>
+
+      <!-- Tactical Corner L-Brackets Around Subject -->
+      <g stroke="#10b981" stroke-width="2.5" fill="none" class="draw-brackets">
+        <path d="M 224 198 L 224 166 L 256 166"/>
+        <path d="M 388 166 L 420 166 L 420 198"/>
+        <path d="M 224 330 L 224 362 L 256 362"/>
+        <path d="M 388 362 L 420 362 L 420 330"/>
+      </g>
+
+      <!-- Micro Coordinate Readouts -->
+      <text x="196" y="454" class="mono" font-size="9.5" fill="#6b7280" letter-spacing="1.4">ARCFACE 512-D</text>
+      <text x="448" y="454" text-anchor="end" class="mono" font-size="9.5" fill="#10b981" letter-spacing="1.4">COS ≥ 0.45</text>
+    </g>
+
+    <!-- ACT III: Editorial Title Card (Right Half — Monumental Swiss Typography) -->
+    <g transform="translate(592, 0)">
+      <!-- Genre Label -->
+      <g class="wipe-fade">
+        <text x="0" y="102" class="mono" font-size="11" fill="#e0402b" letter-spacing="2.6">ZERO CLOUD  ·  LOCAL RTX GPU  ·  OPEN SOURCE</text>
+      </g>
+    </g>
+
+    <!-- Masked Monumental Display Title -->
+    <g clip-path="url(#titleLine1Clip)">
+      <text x="588" y="206" class="display wipe-up-1" font-size="108" fill="#f2ede4">ATTEND<tspan fill="#00b4d8">IQ</tspan></text>
+    </g>
+
+    <!-- Masked Editorial Tagline -->
+    <g clip-path="url(#titleLine2Clip)">
+      <text x="592" y="248" class="ed wipe-up-2" font-size="22" fill="#d6d0c4">Every seat seen. Every face local. Zero manual roll calls.</text>
+    </g>
+
+    <!-- Right-Column Specs Grid (Flat Hairline Swiss Cells — NO Glass SaaS Cards) -->
+    <g transform="translate(592, 290)" class="wipe-fade">
+      <line x1="0" y1="0" x2="564" y2="0" stroke="#262b33" stroke-width="1"/>
+      <line x1="0" y1="126" x2="564" y2="126" stroke="#262b33" stroke-width="1"/>
+      <line x1="141" y1="0" x2="141" y2="126" stroke="#262b33" stroke-width="1"/>
+      <line x1="282" y1="0" x2="282" y2="126" stroke="#262b33" stroke-width="1"/>
+      <line x1="423" y1="0" x2="423" y2="126" stroke="#262b33" stroke-width="1"/>
+
+      <!-- Col 1 -->
+      <text x="14" y="26" class="mono" font-size="9.5" fill="#6b7280" letter-spacing="1.6">STREAM</text>
+      <text x="14" y="76" class="display" font-size="40" fill="#f2ede4">30</text>
+      <text x="72" y="76" class="mono" font-size="13" fill="#00b4d8">FPS</text>
+      <text x="14" y="106" class="mono" font-size="9.5" fill="#9ca3af">28.4 live · RTX 5050</text>
+
+      <!-- Col 2 -->
+      <text x="155" y="26" class="mono" font-size="9.5" fill="#6b7280" letter-spacing="1.6">INFERENCE</text>
+      <text x="155" y="76" class="display" font-size="40" fill="#10b981">12</text>
+      <text x="208" y="76" class="mono" font-size="13" fill="#10b981">MS</text>
+      <text x="155" y="106" class="mono" font-size="9.5" fill="#9ca3af">Face 12 · YOLO 18ms</text>
+
+      <!-- Col 3 -->
+      <text x="296" y="26" class="mono" font-size="9.5" fill="#6b7280" letter-spacing="1.6">VECTOR</text>
+      <text x="296" y="76" class="display" font-size="40" fill="#f2ede4">512</text>
+      <text x="372" y="76" class="mono" font-size="13" fill="#f59e0b">D</text>
+      <text x="296" y="106" class="mono" font-size="9.5" fill="#9ca3af">5-angle ArcFace</text>
+
+      <!-- Col 4 -->
+      <text x="437" y="26" class="mono" font-size="9.5" fill="#6b7280" letter-spacing="1.6">SURFACE</text>
+      <text x="437" y="76" class="display" font-size="40" fill="#f2ede4">25</text>
+      <text x="492" y="76" class="mono" font-size="13" fill="#e0402b">API</text>
+      <text x="437" y="106" class="mono" font-size="9.5" fill="#9ca3af">REST · WS · SSE</text>
+    </g>
+
+    <!-- Feature Line Under Grid -->
+    <g transform="translate(592, 444)" class="mono wipe-fade" font-size="10.2" letter-spacing="1.2">
+      <circle cx="5" cy="-3" r="3" fill="#00b4d8"/><text x="15" y="0" fill="#9ca3af">FACULTY DAIS</text>
+      <circle cx="132" cy="-3" r="3" fill="#10b981"/><text x="142" y="0" fill="#9ca3af">LIVE ENROLL</text>
+      <circle cx="254" cy="-3" r="3" fill="#f59e0b"/><text x="264" y="0" fill="#9ca3af">PHONE LINK CAM</text>
+      <circle cx="404" cy="-3" r="3" fill="#e0402b"/><text x="414" y="0" fill="#9ca3af">QWEN 2.5 LOCAL</text>
+    </g>
+
+    <!-- ACT IV: Classic Theatrical Movie Billing Block -->
+    <g class="mono wipe-billing" text-anchor="middle">
+      <text x="600" y="492" font-size="9" fill="#9ca3af" letter-spacing="1.6">
+        PYTHON 3.12 · FASTAPI · ONNX RUNTIME CUDA · YOLOV8S · INSIGHTFACE SCRFD &amp; ARCFACE · KALMAN FUSION · REACT 19 · THREE.JS R3F · POSTGRESQL PGVECTOR · OLLAMA QWEN 2.5
+      </text>
+      <text x="600" y="512" font-size="8.5" fill="#6b7280" letter-spacing="2.2">
+        DIRECTED &amp; ENGINEERED BY KARTHIKEYAN051  ·  MIT LICENSE  ·  © 2026  ·  GITHUB.COM/KARTHIKEYAN051/ATTENDIQ
+      </text>
+    </g>
+
+    <!-- Outer Hairline Cinema Gate -->
+    <rect x="0.75" y="0.75" width="1198.5" height="538.5" rx="7.5" fill="none" stroke="#2a3038" stroke-width="1.5"/>
+
+    <!-- Pure SVG 35mm Film Grain Overlay (Topmost Layer) -->
+    <rect width="1200" height="540" filter="url(#filmGrain)" pointer-events="none"/>
+  </g>
+</svg>

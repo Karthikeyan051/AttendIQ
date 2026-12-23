@@ -1,0 +1,93 @@
+# AI Attendance System — Master Config
+# All thresholds here are starting values. Tune in Phase 3 using real measurements.
+
+brain:
+  # Maximum target FPS and frame skip (1 = process every frame)
+  target_fps: 30
+  frame_skip: 1
+
+source:
+  # Options: "webcam", "file", "rtsp"
+  type: "webcam"
+  webcam_device_id: 0
+  file_path: ""          # used when type = "file"
+  file_start_time: ""    # ISO8601, e.g. "2026-11-01T09:00:00" — real recording start
+  rtsp_url: ""           # used when type = "rtsp"
+
+detection:
+  # InsightFace SCRFD — face detection
+  face_model_pack: "buffalo_l"
+  face_det_size: [640, 640]      # input size to detector
+  face_det_thresh: 0.5           # detection confidence threshold
+
+  # YOLO — full-body person detection (for head count, GPU accelerated via ONNX Runtime CUDA)
+  yolo_model: "yolov8s.onnx"
+  yolo_conf_thresh: 0.4
+  yolo_iou_thresh: 0.5
+
+quality_gate:
+  # Faces failing any of these are counted but NOT sent to recognizer
+  min_face_width_px: 45          # minimum face width in pixels (classroom depth optimized)
+  min_laplacian_variance: 15.0   # blur threshold (15.0 for standard indoor webcam)
+  max_yaw_degrees: 42.0          # max head turn left/right (supports ±22° profile)
+  max_pitch_degrees: 35.0        # max head tilt up/down
+  max_edge_clip_ratio: 0.15      # max fraction of face box outside frame
+  camera_downward_tilt_deg: 25.0 # ceiling corner downward pitch compensation
+
+recognition:
+  # ArcFace embedding matching
+  similarity_threshold: 0.45     # starting value — TUNE IN PHASE 3
+  margin_threshold: 0.08         # min gap between best and 2nd best match
+  confirming_frames: 2           # frames that must agree before identity confirmed
+  confirming_window_seconds: 8   # time window for frame agreement
+
+tracking:
+  # Kalman Filter & Fusion settings
+  tracker: "kalman_fusion"       # unified upper-body + face fusion
+  max_age: 45                    # frames before a lost track is dropped (~9s at 5fps)
+  min_hits: 2                    # frames before a new track is confirmed
+  iou_threshold: 0.25            # association threshold
+  iou_merge_threshold: 0.35      # spatial IoU suppression to prevent duplicate boxes
+
+seat_grid:
+  # Dynamic Classroom Bench & Desk Anchoring
+  anchor_dwell_seconds: 8.0      # time stationary (v ≈ 0) to anchor to desk/seat
+  grace_period_seconds: 120.0    # 2 minutes grace period when student steps away
+  seat_overlap_thresh: 0.40      # IoU overlap with anchored desk
+  velocity_threshold: 3.5        # stationary speed threshold in px/frame
+
+identity:
+  grace_period_seconds: 30       # time before "left" is declared after track lost
+  reverify_interval_seconds: 60  # re-verify face even if identity is bound
+
+attendance:
+  # Attendance policy — to be decided after recognition is working
+  # Placeholder values only
+  min_present_minutes: 30        # TBD — minimum time to count as "attended"
+  working_hours_start: "09:00"   # TBD
+  working_hours_end:   "18:00"   # TBD
+
+storage:
+  # Mode: "postgres" (recommended when docker is up) or "file" (fallback to JSON)
+  mode: "postgres"
+  enrollments_path: "data/enrollments/enrollments.json"
+  attendance_log_path: "data/attendance_log.csv"
+  review_queue_path: "data/review_queue/"
+  keep_face_crops: false
+  crop_retention_seconds: 3600
+
+database:
+  host: "localhost"
+  port: 5432
+  user: "postgres"
+  password: "postgrespassword"
+  dbname: "ai_attendance"
+
+gpu:
+  # ONNX Runtime execution provider
+  # Options: "CUDAExecutionProvider", "CPUExecutionProvider"
+  execution_provider: "CUDAExecutionProvider"
+  device_id: 0
+  # InsightFace ctx_id: 0 = GPU, -1 = CPU
+  insightface_ctx_id: 0
+

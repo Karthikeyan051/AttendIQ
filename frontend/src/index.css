@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Global reset & base ─────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Theme Definitions ───────────────────────────────────────────── */
+:root, [data-theme="vibrant"] {
+  --bg-base: #0a1120;
+  --bg-surface: #101a30;
+  --bg-card: #162340;
+  --bg-border: #24375b;
+  --bg-hover: #1e2f52;
+  --text-primary: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent: #00b4d8;
+  --accent-glow: rgba(0, 180, 216, 0.25);
+  --glass-bg: rgba(16, 26, 48, 0.90);
+  --glass-border: rgba(36, 55, 91, 0.75);
+  color-scheme: dark;
+}
+
+[data-theme="dark"] {
+  --bg-base: #090b0e;
+  --bg-surface: #0f1217;
+  --bg-card: #161a22;
+  --bg-border: #222933;
+  --bg-hover: #1c222c;
+  --text-primary: #f1f5f9;
+  --text-muted: #64748b;
+  --accent: #10b981;
+  --accent-glow: rgba(16, 185, 129, 0.2);
+  --glass-bg: rgba(15, 18, 23, 0.90);
+  --glass-border: rgba(34, 41, 51, 0.75);
+  color-scheme: dark;
+}
+
+[data-theme="daylight"] {
+  --bg-base: #f0f4f9;
+  --bg-surface: #ffffff;
+  --bg-card: #ffffff;
+  --bg-border: #dbe2ea;
+  --bg-hover: #eef2f6;
+  --text-primary: #0f172a;
+  --text-muted: #475569;
+  --accent: #2563eb;
+  --accent-glow: rgba(37, 99, 235, 0.15);
+  --glass-bg: rgba(255, 255, 255, 0.95);
+  --glass-border: rgba(219, 226, 234, 0.9);
+  color-scheme: light;
+}
+
+/* Daylight theme global polish for complete app harmony */
+[data-theme="daylight"] input,
+[data-theme="daylight"] select,
+[data-theme="daylight"] textarea {
+  color: #0f172a !important;
+  background-color: #ffffff !important;
+}
+
+[data-theme="daylight"] input::placeholder,
+[data-theme="daylight"] textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+[data-theme="daylight"] .card {
+  box-shadow: 0 2px 8px -1px rgba(0, 0, 0, 0.05), 0 1px 3px 0 rgba(0, 0, 0, 0.03);
+}
+
+[data-theme="daylight"] .text-slate-200,
+[data-theme="daylight"] .text-slate-300 {
+  color: #1e293b;
+}
+
+[data-theme="daylight"] .text-slate-400 {
+  color: #475569;
+}
+
+[data-theme="daylight"] .text-slate-500 {
+  color: #64748b;
+}
+
+/* Headings and labels inside daylight surfaces adapt smoothly */
+[data-theme="daylight"] .bg-bg-surface .text-white,
+[data-theme="daylight"] .bg-bg-card .text-white,
+[data-theme="daylight"] .card .text-white,
+[data-theme="daylight"] aside .text-white,
+[data-theme="daylight"] header .text-white {
+  color: #0f172a;
+}
+
+/* Ensure saturated action buttons preserve bright white icon & text */
+[data-theme="daylight"] .bg-accent,
+[data-theme="daylight"] .bg-accent .text-white,
+[data-theme="daylight"] .bg-emerald-600,
+[data-theme="daylight"] .bg-emerald-600 .text-white,
+[data-theme="daylight"] .bg-emerald-500,
+[data-theme="daylight"] .bg-emerald-500 .text-white,
+[data-theme="daylight"] .bg-blue-600,
+[data-theme="daylight"] .bg-blue-600 .text-white,
+[data-theme="daylight"] .bg-red-500,
+[data-theme="daylight"] .bg-red-600 {
+  color: #ffffff !important;
+}
+
+/* Vibrant theme subtle glow enhancements */
+[data-theme="vibrant"] .card {
+  box-shadow: 0 4px 16px -2px rgba(0, 180, 216, 0.07);
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  transition: background-color 0.25s ease, color 0.25s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-surface); }
+::-webkit-scrollbar-thumb { background: var(--bg-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--bg-hover); }
+
+/* ── Utility classes ─────────────────────────────────────────────── */
+.font-mono { font-family: 'JetBrains Mono', monospace; }
+
+/* Status dot pulse */
+.status-dot {
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  animation: pulseGlow 2s infinite;
+}
+
+/* Card base */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--bg-border);
+  border-radius: 8px;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+/* Glass effect for HUD overlays */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+}
+
+/* Animated number */
+.stat-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+
+/* Table row highlight flash */
+@keyframes rowFlash {
+  0%   { background-color: rgba(34, 197, 94, 0.15); }
+  100% { background-color: transparent; }
+}
+.row-flash {
+  animation: rowFlash 1.2s ease-out;
+}
+
+/* Sidebar transition */
+.sidebar-transition {
+  transition: width 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 3D canvas container */
+.r3f-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* SSE chat streaming cursor */
+.streaming-cursor::after {
+  content: '▋';
+  animation: blink 0.8s step-end infinite;
+  margin-left: 2px;
+  color: #22c55e;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}

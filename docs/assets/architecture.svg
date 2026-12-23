@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 356" width="1200" height="356" role="img" aria-label="AttendIQ Architecture and Pipeline">
+  <defs>
+    <filter id="grainArch" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" stitchTiles="stitch" result="n"/>
+      <feColorMatrix type="saturate" values="0" in="n" result="g"/>
+      <feComponentTransfer in="g"><feFuncA type="linear" slope="0.065"/></feComponentTransfer>
+    </filter>
+    <clipPath id="clipArch"><rect width="1200" height="356" rx="8"/></clipPath>
+    <style>
+      .display { font-family: 'Helvetica Neue', 'Arial Black', 'Segoe UI', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.02em; }
+      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .flow { stroke-dasharray: 5 5; animation: march 9s linear infinite; }
+      @keyframes march { to { stroke-dashoffset: -100; } }
+      .pulse { animation: blink 2.2s ease-in-out infinite; }
+      @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    </style>
+  </defs>
+
+  <g clip-path="url(#clipArch)">
+    <rect width="1200" height="356" fill="#0b0c0e"/>
+
+    <!-- Swiss Header Rule -->
+    <line x1="36" y1="68" x2="1164" y2="68" stroke="#262b33" stroke-width="1"/>
+    <rect x="36" y="67" width="84" height="3" fill="#00b4d8"/>
+    <text x="36" y="34" class="mono" font-size="10" fill="#e0402b" letter-spacing="2.2">SEQUENCE 01  ·  END-TO-END LOCAL PIPELINE</text>
+    <text x="36" y="58" class="display" font-size="22" fill="#f2ede4">SYSTEM ARCHITECTURE</text>
+    <text x="1164" y="54" text-anchor="end" class="mono" font-size="10.5" fill="#6b7280" letter-spacing="1.4">33.3 MS FRAME BUDGET · ZERO CLOUD</text>
+
+    <!-- Connectors -->
+    <g stroke-width="1.5" fill="none">
+      <line x1="234" y1="156" x2="262" y2="156" stroke="#00b4d8" class="flow"/>
+      <line x1="464" y1="156" x2="492" y2="156" stroke="#10b981" class="flow"/>
+      <line x1="694" y1="156" x2="722" y2="156" stroke="#f59e0b" class="flow"/>
+      <line x1="924" y1="156" x2="952" y2="156" stroke="#e0402b" class="flow"/>
+    </g>
+    <circle cx="248" cy="156" r="3.5" fill="#00b4d8" class="pulse"/>
+    <circle cx="478" cy="156" r="3.5" fill="#10b981" class="pulse"/>
+    <circle cx="708" cy="156" r="3.5" fill="#f59e0b" class="pulse"/>
+    <circle cx="938" cy="156" r="3.5" fill="#e0402b" class="pulse"/>
+
+    <!-- Stage 01 -->
+    <g transform="translate(36, 94)">
+      <rect width="198" height="124" fill="#111318" stroke="#262b33"/>
+      <rect width="198" height="3" fill="#00b4d8"/>
+      <text x="16" y="26" class="mono" font-size="9.5" fill="#00b4d8" letter-spacing="1.6">01 · CAPTURE</text>
+      <text x="16" y="52" class="display" font-size="16" fill="#f2ede4">Video Sources</text>
+      <text x="16" y="76" class="mono" font-size="10.2" fill="#9ca3af">Laptop Cam (Idx 0)</text>
+      <text x="16" y="94" class="mono" font-size="10.2" fill="#9ca3af">Phone Link (Idx 1)</text>
+      <text x="16" y="112" class="mono" font-size="10.2" fill="#9ca3af">IP / RTSP Hot-Swap</text>
+    </g>
+
+    <!-- Stage 02 -->
+    <g transform="translate(266, 94)">
+      <rect width="198" height="124" fill="#111318" stroke="#262b33"/>
+      <rect width="198" height="3" fill="#10b981"/>
+      <text x="16" y="26" class="mono" font-size="9.5" fill="#10b981" letter-spacing="1.6">02 · DETECT</text>
+      <text x="16" y="52" class="display" font-size="16" fill="#f2ede4">ONNX CUDA GPU</text>
+      <text x="16" y="76" class="mono" font-size="10.2" fill="#9ca3af">YOLOv8s (18.0 ms)</text>
+      <text x="16" y="94" class="mono" font-size="10.2" fill="#9ca3af">SCRFD 10G (12.0 ms)</text>
+      <text x="16" y="112" class="mono" font-size="10.2" fill="#9ca3af">Tilt &amp; Quality Gate</text>
+    </g>
+
+    <!-- Stage 03 -->
+    <g transform="translate(496, 94)">
+      <rect width="198" height="124" fill="#111318" stroke="#262b33"/>
+      <rect width="198" height="3" fill="#f59e0b"/>
+      <text x="16" y="26" class="mono" font-size="9.5" fill="#f59e0b" letter-spacing="1.6">03 · TRACK &amp; ID</text>
+      <text x="16" y="52" class="display" font-size="16" fill="#f2ede4">Fusion &amp; Match</text>
+      <text x="16" y="76" class="mono" font-size="10.2" fill="#9ca3af">Kalman Upper-Body</text>
+      <text x="16" y="94" class="mono" font-size="10.2" fill="#9ca3af">ArcFace 512-D Cos</text>
+      <text x="16" y="112" class="mono" font-size="10.2" fill="#9ca3af">IoU Anti-Duplicate</text>
+    </g>
+
+    <!-- Stage 04 -->
+    <g transform="translate(726, 94)">
+      <rect width="198" height="124" fill="#111318" stroke="#262b33"/>
+      <rect width="198" height="3" fill="#e0402b"/>
+      <text x="16" y="26" class="mono" font-size="9.5" fill="#e0402b" letter-spacing="1.6">04 · SPATIAL</text>
+      <text x="16" y="52" class="display" font-size="16" fill="#f2ede4">Classroom Twin</text>
+      <text x="16" y="76" class="mono" font-size="10.2" fill="#9ca3af">Staff → Front Dais</text>
+      <text x="16" y="94" class="mono" font-size="10.2" fill="#9ca3af">Students → 4×4 Grid</text>
+      <text x="16" y="112" class="mono" font-size="10.2" fill="#9ca3af">120s Grace Timer</text>
+    </g>
+
+    <!-- Stage 05 -->
+    <g transform="translate(956, 94)">
+      <rect width="208" height="124" fill="#111318" stroke="#262b33"/>
+      <rect width="208" height="3" fill="#f2ede4"/>
+      <text x="16" y="26" class="mono" font-size="9.5" fill="#d6d0c4" letter-spacing="1.6">05 · STUDIO UI</text>
+      <text x="16" y="52" class="display" font-size="16" fill="#f2ede4">React 19 + R3F</text>
+      <text x="16" y="76" class="mono" font-size="10.2" fill="#9ca3af">30 FPS WS Canvas</text>
+      <text x="16" y="94" class="mono" font-size="10.2" fill="#9ca3af">3D Classroom Map</text>
+      <text x="16" y="112" class="mono" font-size="10.2" fill="#9ca3af">3 Global Themes</text>
+    </g>
+
+    <!-- Vertical Link Lines -->
+    <line x1="365" y1="218" x2="216" y2="250" stroke="#00b4d8" stroke-width="1" class="flow"/>
+    <line x1="595" y1="218" x2="595" y2="250" stroke="#10b981" stroke-width="1" class="flow"/>
+    <line x1="1060" y1="218" x2="984" y2="250" stroke="#f59e0b" stroke-width="1" class="flow"/>
+
+    <!-- Bottom Infrastructure Strip (Hairline Editorial Grid) -->
+    <g transform="translate(36, 250)">
+      <rect width="1128" height="72" fill="#111318" stroke="#262b33"/>
+      <line x1="376" y1="0" x2="376" y2="72" stroke="#262b33"/>
+      <line x1="752" y1="0" x2="752" y2="72" stroke="#262b33"/>
+
+      <rect x="20" y="20" width="6" height="32" fill="#00b4d8"/>
+      <text x="38" y="34" class="display" font-size="14" fill="#f2ede4">FastAPI + WebSocket Bridge</text>
+      <text x="38" y="53" class="mono" font-size="10" fill="#9ca3af">/ws/stream (JSON + JPEG) · 25 routes</text>
+
+      <rect x="396" y="20" width="6" height="32" fill="#10b981"/>
+      <text x="414" y="34" class="display" font-size="14" fill="#f2ede4">PostgreSQL 16 + pgvector</text>
+      <text x="414" y="53" class="mono" font-size="10" fill="#9ca3af">Docker (:5432) · auto JSON fallback</text>
+
+      <rect x="772" y="20" width="6" height="32" fill="#f59e0b"/>
+      <text x="790" y="34" class="display" font-size="14" fill="#f2ede4">Ollama Local AI (Qwen 2.5)</text>
+      <text x="790" y="53" class="mono" font-size="10" fill="#9ca3af">SSE streaming · live roster Q&amp;A</text>
+    </g>
+
+    <rect x="0.75" y="0.75" width="1198.5" height="354.5" rx="7.5" fill="none" stroke="#2a3038" stroke-width="1.5"/>
+    <rect width="1200" height="356" filter="url(#grainArch)" pointer-events="none"/>
+  </g>
+</svg>
